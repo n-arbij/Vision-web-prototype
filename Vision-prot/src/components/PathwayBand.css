@@ -1,0 +1,111 @@
+.pathway-band {
+  background-color: var(--color-paper-white);
+  border-bottom: 1px solid var(--color-rule-hairline);
+}
+
+.pathway-band__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 42rem) {
+  .pathway-band__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .pathway-band__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.pathway-band__item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--color-rule-hairline);
+  border-top: 3px solid transparent;
+  text-decoration: none;
+  color: var(--color-ink-black);
+  transition: background-color var(--duration-fast) ease, border-top-color var(--duration-fast) ease;
+}
+
+.pathway-band__item:last-child {
+  border-bottom: none;
+}
+
+@media (min-width: 42rem) {
+  .pathway-band__item {
+    padding: var(--space-6) var(--space-5);
+    border-right: 1px solid var(--color-rule-hairline);
+  }
+  .pathway-band__item:first-child {
+    padding-left: 0;
+  }
+  .pathway-band__item:nth-child(2n) {
+    border-right: none;
+  }
+}
+
+@media (min-width: 64rem) {
+  .pathway-band__item {
+    border-bottom: none;
+    border-right: 1px solid var(--color-rule-hairline);
+  }
+  .pathway-band__item:nth-child(2n) {
+    border-right: 1px solid var(--color-rule-hairline);
+  }
+  .pathway-band__item:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+}
+
+.pathway-band__item--featured {
+  border-top-color: var(--color-brand-blue);
+}
+
+.pathway-band__item:hover {
+  border-top-color: var(--color-brand-blue);
+}
+
+.pathway-band__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.pathway-band__title {
+  font-size: var(--text-xl);
+}
+
+.pathway-band__chevron {
+  color: var(--color-brand-blue);
+  transition: transform var(--duration-fast) ease;
+}
+
+.pathway-band__item:hover .pathway-band__chevron {
+  transform: translateX(3px);
+}
+
+.pathway-band__desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.pathway-band__action {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-brand-blue);
+}
+
+.pathway-band__item:hover .pathway-band__action {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Placeholder: Pink two-storey campus courtyard along Kandisi Road">
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6DA4D4" />
+      <stop offset="100%" stop-color="#EBF3FA" />
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky2)" />
+  <!-- Ngong Hills silhouette in distance -->
+  <path d="M0,480 Q280,390 540,450 T1100,440 T1600,470 L1600,600 L0,600 Z" fill="#A6BED1" opacity="0.65" />
+  <!-- Serene campus pink two-storey wing -->
+  <rect x="440" y="210" width="940" height="390" fill="#E5A2AA" />
+  <rect x="430" y="195" width="960" height="22" fill="#8C3F4B" />
+  <!-- Second-floor balcony rail -->
+  <rect x="440" y="392" width="940" height="16" fill="#FFFFFF" />
+  <g stroke="#FFFFFF" stroke-width="4" opacity="0.85">
+    <line x1="480" y1="358" x2="480" y2="392" />
+    <line x1="560" y1="358" x2="560" y2="392" />
+    <line x1="640" y1="358" x2="640" y2="392" />
+    <line x1="720" y1="358" x2="720" y2="392" />
+    <line x1="800" y1="358" x2="800" y2="392" />
+    <line x1="880" y1="358" x2="880" y2="392" />
+    <line x1="960" y1="358" x2="960" y2="392" />
+    <line x1="1040" y1="358" x2="1040" y2="392" />
+    <line x1="1120" y1="358" x2="1120" y2="392" />
+    <line x1="1200" y1="358" x2="1200" y2="392" />
+    <line x1="1280" y1="358" x2="1280" y2="392" />
+    <line x1="440" y1="358" x2="1380" y2="358" />
+  </g>
+  <!-- Classroom windows -->
+  <g fill="#23374D" opacity="0.75">
+    <rect x="495" y="250" width="90" height="86" />
+    <rect x="645" y="250" width="90" height="86" />
+    <rect x="795" y="250" width="90" height="86" />
+    <rect x="945" y="250" width="90" height="86" />
+    <rect x="1095" y="250" width="90" height="86" />
+    <rect x="1245" y="250" width="90" height="86" />
+  </g>
+  <!-- Ground floor corridor -->
+  <g fill="#A85C66">
+    <rect x="500" y="445" width="90" height="155" />
+    <rect x="660" y="445" width="90" height="155" />
+    <rect x="820" y="445" width="90" height="155" />
+    <rect x="980" y="445" width="90" height="155" />
+    <rect x="1140" y="445" width="90" height="155" />
+  </g>
+  <!-- Courtyard greenery & trees -->
+  <rect x="0" y="600" width="1600" height="300" fill="#D5C8B5" />
+  <path d="M720,600 L1600,600 L1600,900 L540,900 Z" fill="#638756" />
+  <ellipse cx="1410" cy="310" rx="190" ry="120" fill="#466B41" />
+  <rect x="1396" y="390" width="28" height="230" fill="#4E3B2B" />
+  <!-- Uniformed students walking calmly -->
+  <g transform="translate(960, 560)">
+    <circle cx="50" cy="30" r="20" fill="#4E301F" />
+    <path d="M26,56 L74,56 L82,190 L18,190 Z" fill="#1B6DB4" />
+    <circle cx="135" cy="36" r="19" fill="#5D3A26" />
+    <path d="M112,62 L158,62 L166,190 L104,190 Z" fill="#19335A" />
+  </g>
+</svg>

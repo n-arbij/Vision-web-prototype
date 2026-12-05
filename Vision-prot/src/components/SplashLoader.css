@@ -1,0 +1,101 @@
+.splash-loader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-splash);
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  overflow: hidden;
+}
+
+.splash-loader__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-brand-blue);
+  transform-origin: top center;
+  transition: transform 750ms var(--ease-editorial);
+}
+
+.splash-loader__stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding-inline: var(--container-gutter);
+  max-width: var(--container-max);
+  width: 100%;
+  color: var(--color-paper-white);
+  transition:
+    transform 750ms var(--ease-editorial),
+    opacity 500ms ease;
+}
+
+.splash-loader__brand {
+  transform: scale(1.28);
+  transform-origin: left center;
+  animation: splashBrandIn 650ms var(--ease-editorial) both;
+}
+
+.splash-loader__rule {
+  width: 100%;
+  max-width: 24rem;
+  height: 2px;
+  background-color: var(--color-paper-white);
+  transform-origin: left center;
+  animation: splashRuleDraw 700ms var(--ease-editorial) 180ms both;
+}
+
+.splash-loader__sub {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-paper-white);
+  opacity: 0.92;
+  animation: splashCopyIn 550ms var(--ease-editorial) 320ms both;
+}
+
+/* Flowing into the hero: blue curtain lifts upward while wordmark rises toward header */
+.splash-loader--flowing {
+  pointer-events: none;
+}
+
+.splash-loader--flowing .splash-loader__backdrop {
+  transform: translateY(-100%);
+}
+
+.splash-loader--flowing .splash-loader__stage {
+  transform: translateY(-42vh);
+  opacity: 0;
+}
+
+@keyframes splashBrandIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(1.22);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1.28);
+  }
+}
+
+@keyframes splashRuleDraw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes splashCopyIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 0.92;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Placeholder: Students celebrating a Kenyan cultural performance outdoors">
+  <defs>
+    <linearGradient id="sky4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6D7AE" />
+      <stop offset="60%" stop-color="#E7C29D" />
+      <stop offset="100%" stop-color="#B9D0E3" />
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky4)" />
+  <!-- Pink building facade softly behind -->
+  <rect x="680" y="200" width="920" height="380" fill="#E39FA8" opacity="0.85" />
+  <rect x="680" y="190" width="920" height="16" fill="#92424F" />
+  <rect x="0" y="580" width="1600" height="320" fill="#C9B396" />
+  <!-- Cultural performers in vibrant woven shuka & traditional patterns -->
+  <g transform="translate(760, 340)">
+    <!-- Performer 1 -->
+    <circle cx="110" cy="70" r="32" fill="#4A2B1B" />
+    <path d="M68,112 L152,112 L176,340 L44,340 Z" fill="#C43B33" />
+    <path d="M68,150 L152,150 L158,180 L62,180 Z" fill="#F2B830" />
+    <path d="M62,220 L158,220 L164,248 L56,248 Z" fill="#1B6DB4" />
+    <!-- Performer 2 (arms raised in dance) -->
+    <circle cx="315" cy="54" r="34" fill="#5A3623" />
+    <path d="M270,96 L360,96 L388,350 L242,350 Z" fill="#1E7B57" />
+    <path d="M266,144 L364,144 L370,174 L260,174 Z" fill="#F2B830" />
+    <path d="M270,110 L215,58" stroke="#5A3623" stroke-width="22" stroke-linecap="round" />
+    <path d="M360,110 L416,58" stroke="#5A3623" stroke-width="22" stroke-linecap="round" />
+    <!-- Performer 3 -->
+    <circle cx="520" cy="74" r="32" fill="#442718" />
+    <path d="M478,116 L562,116 L584,340 L456,340 Z" fill="#1B6DB4" />
+    <path d="M474,160 L566,160 L570,188 L470,188 Z" fill="#FFFFFF" />
+    <path d="M470,224 L570,224 L576,252 L464,252 Z" fill="#D94E34" />
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" width="640" height="800" role="img" aria-label="Placeholder: Co-curricular sports and swimming activities">
+  <rect width="640" height="800" fill="#D4E8F7" />
+  <rect x="0" y="460" width="640" height="340" fill="#1B6DB4" opacity="0.86" />
+  <path d="M0,540 Q160,510 320,540 T640,540" fill="none" stroke="#FFFFFF" stroke-width="6" opacity="0.65" />
+  <path d="M0,620 Q160,590 320,620 T640,620" fill="none" stroke="#FFFFFF" stroke-width="6" opacity="0.45" />
+  <!-- Pink school wall softly in background -->
+  <rect x="60" y="180" width="520" height="220" fill="#E39EA7" />
+  <rect x="60" y="170" width="520" height="14" fill="#92424F" />
+  <!-- Coach & students poolside -->
+  <circle cx="240" cy="340" r="34" fill="#4D2E1D" />
+  <path d="M198,382 L282,382 L292,460 L188,460 Z" fill="#F2B830" />
+  <circle cx="385" cy="355" r="32" fill="#5D3A26" />
+  <path d="M345,395 L425,395 L435,460 L335,460 Z" fill="#FFFFFF" />
+</svg>

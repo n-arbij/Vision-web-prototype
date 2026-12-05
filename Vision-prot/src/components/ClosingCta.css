@@ -1,0 +1,34 @@
+.closing-cta {
+  padding-block: var(--space-8);
+  background-color: var(--color-paper-white);
+  border-top: 1px solid var(--color-rule-hairline);
+}
+
+.closing-cta__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+@media (min-width: 56rem) {
+  .closing-cta__inner {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.closing-cta__copy {
+  max-width: 40rem;
+}
+
+.closing-cta__text {
+  color: var(--color-text-muted);
+}
+
+.closing-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-label="Placeholder: Environmental club planting trees on campus">
+  <rect width="800" height="600" fill="#DDECF7" />
+  <rect x="0" y="380" width="800" height="220" fill="#638756" />
+  <!-- Pink courtyard edge -->
+  <rect x="0" y="170" width="320" height="210" fill="#E5A2AA" />
+  <!-- Young sapling -->
+  <rect x="444" y="310" width="12" height="110" fill="#5C4030" />
+  <ellipse cx="450" cy="295" rx="64" ry="44" fill="#3D6B3C" />
+  <!-- Students watering sapling -->
+  <circle cx="320" cy="245" r="36" fill="#4A2B1B" />
+  <path d="M275,290 L365,290 L380,450 L260,450 Z" fill="#19335A" />
+  <circle cx="585" cy="255" r="34" fill="#5E3A25" />
+  <path d="M542,298 L628,298 L642,450 L528,450 Z" fill="#1B6DB4" />
+</svg>

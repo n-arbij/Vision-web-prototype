@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Placeholder: Students in navy graduation gowns in front of the school courtyard">
+  <defs>
+    <linearGradient id="sky1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#87B8DE" />
+      <stop offset="55%" stop-color="#DCE9F5" />
+      <stop offset="100%" stop-color="#F6E5D6" />
+    </linearGradient>
+    <linearGradient id="sunWash1" x1="0.8" y1="0.1" x2="0.2" y2="0.9">
+      <stop offset="0%" stop-color="#F9D5A7" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#F9D5A7" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky1)" />
+  <rect width="1600" height="900" fill="url(#sunWash1)" />
+  <!-- Acacia tree silhouette on right horizon -->
+  <ellipse cx="1360" cy="360" rx="220" ry="68" fill="#547958" opacity="0.82" />
+  <rect x="1348" y="380" width="22" height="190" fill="#4B3B2E" />
+  <!-- Pink two-storey courtyard building in warm daylight -->
+  <rect x="760" y="250" width="620" height="340" fill="#E6A9B0" />
+  <rect x="760" y="242" width="620" height="16" fill="#9E4A56" />
+  <rect x="760" y="408" width="620" height="14" fill="#FFFFFF" opacity="0.8" />
+  <!-- Upper veranda & windows -->
+  <g fill="#2C3E50" opacity="0.72">
+    <rect x="805" y="290" width="68" height="74" rx="2" />
+    <rect x="915" y="290" width="68" height="74" rx="2" />
+    <rect x="1025" y="290" width="68" height="74" rx="2" />
+    <rect x="1135" y="290" width="68" height="74" rx="2" />
+    <rect x="1245" y="290" width="68" height="74" rx="2" />
+  </g>
+  <!-- Lower veranda arches -->
+  <g fill="#B66B75">
+    <rect x="805" y="450" width="84" height="140" rx="42" />
+    <rect x="945" y="450" width="84" height="140" rx="42" />
+    <rect x="1085" y="450" width="84" height="140" rx="42" />
+    <rect x="1225" y="450" width="84" height="140" rx="42" />
+  </g>
+  <!-- Courtyard paving & green lawn -->
+  <rect x="0" y="590" width="1600" height="310" fill="#C9BCA8" />
+  <rect x="0" y="590" width="1600" height="24" fill="#6F8F63" />
+  <!-- Students in navy graduation gowns & caps (right-weighted focal group) -->
+  <g transform="translate(820, 410)">
+    <!-- Student 1 -->
+    <circle cx="95" cy="95" r="34" fill="#5A3825" />
+    <polygon points="50,68 95,50 140,68 95,84" fill="#14233C" />
+    <path d="M48,136 C48,118 142,118 142,136 L154,360 L36,360 Z" fill="#182C4C" />
+    <path d="M78,130 L95,180 L112,130 Z" fill="#E8B949" />
+    <!-- Student 2 (centre) -->
+    <circle cx="255" cy="78" r="37" fill="#4A2C1B" />
+    <polygon points="205,48 255,30 305,48 255,65" fill="#14233C" />
+    <path d="M202,124 C202,104 308,104 308,124 L322,380 L188,380 Z" fill="#1B3258" />
+    <path d="M236,118 L255,176 L274,118 Z" fill="#E8B949" />
+    <!-- Student 3 -->
+    <circle cx="420" cy="98" r="34" fill="#633D28" />
+    <polygon points="375,70 420,52 465,70 420,86" fill="#14233C" />
+    <path d="M374,138 C374,120 466,120 466,138 L478,360 L362,360 Z" fill="#182C4C" />
+    <path d="M402,132 L420,182 L438,132 Z" fill="#E8B949" />
+  </g>
+</svg>

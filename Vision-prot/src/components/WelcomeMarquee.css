@@ -1,0 +1,210 @@
+.welcome-marquee {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-7);
+  background-color: var(--color-paper-white);
+  overflow: hidden;
+}
+
+.welcome-marquee__intro {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-7);
+  padding-bottom: var(--space-7);
+}
+
+@media (min-width: 56rem) {
+  .welcome-marquee__intro {
+    grid-template-columns: 1fr 1.15fr;
+    gap: var(--space-8);
+    align-items: start;
+  }
+}
+
+.welcome-marquee__text {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-5);
+}
+
+.welcome-marquee__values {
+  margin: 0;
+  border-top: 1px solid var(--color-rule-hairline);
+}
+
+.welcome-marquee__value-row {
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--color-rule-hairline);
+  display: grid;
+  gap: var(--space-1);
+}
+
+.welcome-marquee__value-row dt {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  color: var(--color-ink-black);
+}
+
+.welcome-marquee__value-row dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  max-width: 54ch;
+}
+
+/* Marquee toolbar & continuous staggered grid */
+.marquee__wrapper {
+  width: 100%;
+}
+
+.marquee__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.marquee__caption {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.marquee__pause-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.85rem;
+  background-color: var(--color-paper-white);
+  border: 1px solid var(--color-rule-hairline);
+  border-radius: var(--radius-control);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-ink-black);
+  cursor: pointer;
+}
+
+.marquee__pause-btn:hover {
+  border-color: var(--color-ink-black);
+}
+
+.marquee__viewport {
+  width: 100%;
+  overflow: hidden;
+  padding-block: var(--space-3);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  gap: var(--space-4);
+  animation: marqueeDrift 42s linear infinite;
+  will-change: transform;
+}
+
+/* Pause on hover, focus, or explicit toggle */
+.marquee__viewport:hover .marquee__track,
+.marquee__viewport:focus .marquee__track,
+.marquee__viewport:focus-within .marquee__track,
+.marquee__viewport.is-paused .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__set {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+
+.marquee__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: clamp(12.5rem, 22vw, 18.5rem);
+  flex-shrink: 0;
+}
+
+/* Staggered vertical offsets echoing Walker School's grid */
+.marquee__col--offset-sm {
+  margin-top: 1.75rem;
+}
+
+.marquee__col--offset-md {
+  margin-top: 3.5rem;
+}
+
+.marquee__frame {
+  margin: 0;
+  border-radius: var(--radius-photo);
+  overflow: hidden;
+  background-color: var(--color-mist-surface);
+}
+
+.marquee__img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.marquee__img--3-4 {
+  aspect-ratio: 3 / 4;
+}
+
+.marquee__img--1-1 {
+  aspect-ratio: 1 / 1;
+}
+
+.marquee__img--4-5 {
+  aspect-ratio: 4 / 5;
+}
+
+.marquee__img--4-3 {
+  aspect-ratio: 4 / 3;
+}
+
+@keyframes marqueeDrift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - var(--space-2)));
+  }
+}
+
+/* Reduced motion: switch from continuous marquee to a clean static responsive grid */
+@media (prefers-reduced-motion: reduce) {
+  .marquee__pause-btn {
+    display: none;
+  }
+
+  .marquee__track {
+    animation: none;
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: var(--container-gutter);
+  }
+
+  .marquee__set--duplicate {
+    display: none;
+  }
+
+  .marquee__set {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 52rem) {
+    .marquee__set {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .marquee__col {
+    width: 100%;
+  }
+}
