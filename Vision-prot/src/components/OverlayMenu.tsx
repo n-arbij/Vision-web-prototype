@@ -15,6 +15,13 @@ interface OverlayMenuProps {
   returnFocusTo: RefObject<HTMLButtonElement | null>;
 }
 
+interface SearchEntry {
+  label: string;
+  href: string;
+  group: string;
+  description?: string;
+}
+
 export function OverlayMenu({ isOpen, onClose, returnFocusTo }: OverlayMenuProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
@@ -24,28 +31,51 @@ export function OverlayMenu({ isOpen, onClose, returnFocusTo }: OverlayMenuProps
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Flatten searchable destinations across main + sub-items
+  // Flatten searchable destinations across navigation columns, sub-pages, and utility links
   const searchableItems = useMemo(() => {
-    const list: { label: string; href: string; group: string }[] = [];
+    const list: SearchEntry[] = [];
+    const seen = new Set<string>();
+
+    const pushUnique = (entry: SearchEntry) => {
+      const key = `${entry.label.toLowerCase()}|${entry.href}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      list.push(entry);
+    };
+
     for (const col of OVERLAY_NAV_COLUMNS) {
       for (const item of col.items) {
-        list.push({ label: item.label, href: item.href, group: col.heading });
+        pushUnique({ label: item.label, href: item.href, group: col.heading });
         if (item.subItems) {
           for (const sub of item.subItems) {
-            list.push({ label: sub.label, href: sub.href, group: `${col.heading} / ${item.label}` });
+            pushUnique({
+              label: sub.label,
+              href: sub.href,
+              group: `${col.heading} / ${item.label}`,
+              description: sub.description,
+            });
           }
         }
       }
     }
+
+    for (const util of OVERLAY_UTILITY_LINKS) {
+      pushUnique({ label: util.label, href: util.href, group: 'Quick Links' });
+    }
+
     return list;
   }, []);
+
+  const hasSearchQuery = searchQuery.trim().length > 0;
 
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return [];
     return searchableItems.filter(
       (entry) =>
-        entry.label.toLowerCase().includes(q) || entry.group.toLowerCase().includes(q),
+        entry.label.toLowerCase().includes(q) ||
+        entry.group.toLowerCase().includes(q) ||
+        (entry.description?.toLowerCase().includes(q) ?? false),
     );
   }, [searchQuery, searchableItems]);
 
@@ -78,13 +108,17 @@ export function OverlayMenu({ isOpen, onClose, returnFocusTo }: OverlayMenuProps
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        if (activeSubPanel) {
-          setActiveSubPanel(null);
+        if (searchQuery.trim().length > 0) {
+          setSearchQuery('');
+          searchInputRef.current?.focus();
           return;
         }
         if (searchOpen) {
           setSearchOpen(false);
-          setSearchQuery('');
+          return;
+        }
+        if (activeSubPanel) {
+          setActiveSubPanel(null);
           return;
         }
         onClose();
@@ -115,13 +149,25 @@ export function OverlayMenu({ isOpen, onClose, returnFocusTo }: OverlayMenuProps
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, activeSubPanel, searchOpen, onClose]);
+  }, [isOpen, activeSubPanel, searchOpen, searchQuery, onClose]);
 
   useEffect(() => {
     if (searchOpen) {
-      searchInputRef.current?.focus();
+      const timer = window.setTimeout(() => {
+        searchInputRef.current?.focus();
+      }, 60);
+      return () => window.clearTimeout(timer);
     }
   }, [searchOpen]);
+
+  const handleToggleSearch = () => {
+    if (searchOpen) {
+      setSearchOpen(false);
+      setSearchQuery('');
+    } else {
+      setSearchOpen(true);
+    }
+  };
 
   if (!isOpen) return null;
 
@@ -140,7 +186,7 @@ export function OverlayMenu({ isOpen, onClose, returnFocusTo }: OverlayMenuProps
         </h2>
 
         {/* Top utility bar */}
-        <div className="overlay-menu__top">
+        <div className={`overlay-menu__top ${searchOpen ? 'is-search-open' : ''}`}>
           <AppLink
             to="/"
             className="overlay-menu__logo"
@@ -164,15 +210,36 @@ export function OverlayMenu({ isOpen, onClose, returnFocusTo }: OverlayMenuProps
               ))}
             </nav>
 
-            <button
-              type="button"
-              className="overlay-menu__icon-btn"
-              aria-label={searchOpen ? 'Close page search' : 'Search school pages'}
-              aria-expanded={searchOpen}
-              onClick={() => setSearchOpen((prev) => !prev)}
+            {/* Expanding inline search bar right in its position */}
+            <div
+              className={`overlay-menu__search-bar ${searchOpen ? 'is-expanded' : ''}`}
+              role="search"
             >
-              <IconSearch size={20} />
-            </button>
+              <label htmlFor="overlay-search-input" className="visually-hidden">
+                Search school pages
+              </label>
+              <input
+                ref={searchInputRef}
+                id="overlay-search-input"
+                type="search"
+                className="overlay-menu__search-input"
+                placeholder="Search pages..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                disabled={!searchOpen}
+                tabIndex={searchOpen ? 0 : -1}
+                aria-hidden={!searchOpen}
+              />
+              <button
+                type="button"
+                className="overlay-menu__search-toggle"
+                aria-label={searchOpen ? 'Collapse search bar' : 'Search school pages'}
+                aria-expanded={searchOpen}
+                onClick={handleToggleSearch}
+              >
+                <IconSearch size={19} />
+              </button>
+            </div>
 
             <button
               ref={closeBtnRef}
@@ -186,55 +253,71 @@ export function OverlayMenu({ isOpen, onClose, returnFocusTo }: OverlayMenuProps
           </div>
         </div>
 
-        {/* Inline live filter bar toggled by search button */}
-        {searchOpen && (
-          <div className="overlay-menu__search" role="search">
-            <label htmlFor="overlay-search-input" className="visually-hidden">
-              Find a page or school section
-            </label>
-            <input
-              ref={searchInputRef}
-              id="overlay-search-input"
-              type="search"
-              className="overlay-menu__search-input"
-              placeholder="Jump to a section (e.g. Pre-School, Junior High, Admissions, News)..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
-            {searchQuery.trim().length > 0 && (
-              <div className="overlay-menu__search-results">
-                {searchResults.length > 0 ? (
-                  <ul>
-                    {searchResults.map((res) => (
-                      <li key={`${res.group}-${res.label}`}>
-                        <AppLink
-                          to={res.href}
-                          className="overlay-menu__search-hit"
-                          onNavigate={onClose}
-                        >
-                          <span>{res.label}</span>
-                          <span className="overlay-menu__search-group">{res.group}</span>
-                        </AppLink>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="overlay-menu__search-empty">
-                    No matching page found. Try searching &ldquo;Pre-School&rdquo;, &ldquo;Values&rdquo;, or{' '}
-                    <AppLink to="/inquire" onNavigate={onClose}>
-                      send us an enquiry
-                    </AppLink>
-                    .
-                  </p>
-                )}
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Primary 4-column nav OR second-level sub-panel */}
+        {/* Main menu area: assumes search results when searching, else sub-panel or 4-column menu */}
         <nav className="overlay-menu__body" aria-label="Primary school navigation">
-          {activeSubPanel ? (
+          {hasSearchQuery ? (
+            <div className="overlay-menu__search-results" aria-live="polite">
+              <div className="overlay-menu__search-head">
+                <div>
+                  <p className="overlay-menu__col-label">
+                    Search results ({searchResults.length})
+                  </p>
+                  <p className="overlay-menu__search-query-label">
+                    Showing matches for &ldquo;{searchQuery.trim()}&rdquo;
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  className="overlay-menu__back-btn overlay-menu__clear-btn"
+                  onClick={() => {
+                    setSearchQuery('');
+                    searchInputRef.current?.focus();
+                  }}
+                >
+                  <IconChevronLeft size={18} />
+                  <span>Back to full menu</span>
+                </button>
+              </div>
+
+              {searchResults.length > 0 ? (
+                <ul className="overlay-menu__results-grid">
+                  {searchResults.map((res, idx) => (
+                    <li
+                      key={`${res.group}-${res.label}`}
+                      className="overlay-menu__stagger"
+                      style={{ animationDelay: `${idx * 30}ms` }}
+                    >
+                      <AppLink
+                        to={res.href}
+                        className="overlay-menu__result-card"
+                        onNavigate={onClose}
+                      >
+                        <span className="overlay-menu__result-group">{res.group}</span>
+                        <span className="overlay-menu__result-title">{res.label}</span>
+                        {res.description && (
+                          <span className="overlay-menu__result-desc">{res.description}</span>
+                        )}
+                      </AppLink>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="overlay-menu__search-empty">
+                  <p className="overlay-menu__search-empty-title">
+                    No matching page for &ldquo;{searchQuery.trim()}&rdquo;
+                  </p>
+                  <p className="overlay-menu__search-empty-copy">
+                    Try searching &ldquo;Pre-School&rdquo;, &ldquo;Values&rdquo;, &ldquo;News&rdquo;,
+                    or send your question directly to our office.
+                  </p>
+                  <AppLink to="/inquire" className="btn btn--white-on-brand" onNavigate={onClose}>
+                    Enquire now
+                  </AppLink>
+                </div>
+              )}
+            </div>
+          ) : activeSubPanel ? (
             <div className="overlay-menu__subpanel">
               <button
                 type="button"

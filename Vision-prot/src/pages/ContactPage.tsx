@@ -55,7 +55,7 @@ export function ContactPage() {
               </div>
 
               <div className="stage-row">
-                <p style={{ fontWeight: 700 }}>Campus address</p>
+                <p style={{ fontWeight: 700 }}>School address</p>
                 <div>
                   <p>{SCHOOL_INFO.location}</p>
                   <p style={{ color: 'var(--color-text-muted)', fontSize: 'var(--text-sm)' }}>
@@ -90,7 +90,7 @@ export function ContactPage() {
           </div>
 
           <aside
-            aria-label="Campus location map placeholder"
+            aria-label="School location map placeholder"
             style={{
               backgroundColor: 'var(--color-mist-surface)',
               border: '1px solid var(--color-rule-hairline)',
@@ -117,7 +117,7 @@ export function ContactPage() {
             >
               <div>
                 <p style={{ fontWeight: 700, marginBottom: 'var(--space-2)' }}>
-                  [PLACEHOLDER] Interactive Campus Map
+                  [PLACEHOLDER] Interactive School Map
                 </p>
                 <p style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-muted)' }}>
                   Embed verified Google Maps pin for Visioners School Kandisi, Kandisi Road, Ongata

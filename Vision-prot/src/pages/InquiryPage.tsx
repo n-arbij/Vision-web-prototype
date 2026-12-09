@@ -385,7 +385,7 @@ export function InquiryPage() {
                       name="message"
                       rows={5}
                       required
-                      placeholder="Share your child’s current grade, questions about fees or transport, or a morning that works for a campus visit."
+                      placeholder="Share your child’s current grade, questions about fees or transport, or a morning that works for a school visit."
                       value={values.message}
                       onChange={(e) => handleChange('message', e.target.value)}
                       onBlur={() => handleBlur('message')}
@@ -410,7 +410,7 @@ export function InquiryPage() {
             )}
           </div>
 
-          <aside className="inquiry-sidebar" aria-label="Direct school contact details and campus map">
+          <aside className="inquiry-sidebar" aria-label="Direct school contact details and location map">
             <h2 className="inquiry-sidebar__heading">Contact the office directly</h2>
             <p className="inquiry-sidebar__sub">
               Prefer a quick phone call before visiting? Reach our school office Monday to Friday.
@@ -442,7 +442,7 @@ export function InquiryPage() {
             </dl>
 
             <div className="inquiry-map-placeholder">
-              <p className="inquiry-map-placeholder__title">[PLACEHOLDER] Kandisi Road Campus Map</p>
+              <p className="inquiry-map-placeholder__title">[PLACEHOLDER] Kandisi Road School Map</p>
               <p className="inquiry-map-placeholder__desc">
                 Drop in the verified Google Maps embed for Visioners School Kandisi, Ongata Rongai.
               </p>

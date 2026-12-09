@@ -28,7 +28,7 @@ const ACTIVITIES = [
   {
     id: 'environmental',
     title: 'Environmental & Care Club',
-    meta: 'Weekly campus stewardship',
+    meta: 'Weekly school grounds care',
     description:
       'Pupils plant trees, tend garden beds, and learn practical stewardship of the Kandisi Road grounds.',
   },
@@ -64,7 +64,7 @@ export function StudentLifePage() {
               gowns.
             </p>
             <AppLink to="/inquire?visit=1" className="btn btn--primary">
-              Tour the campus with your child
+              Tour the school with your child
             </AppLink>
           </div>
 

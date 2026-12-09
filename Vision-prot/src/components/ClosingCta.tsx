@@ -8,7 +8,7 @@ export function ClosingCta() {
       <div className="container closing-cta__inner">
         <div className="closing-cta__copy">
           <h2 id="closing-cta-heading" className="section-heading">
-            Come walk the Kandisi Road campus with your child
+            Come visit our Kandisi Road school with your child
           </h2>
           <p className="closing-cta__text">
             See our classrooms, meet our teachers, and ask anything about admissions for

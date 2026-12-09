@@ -55,14 +55,14 @@ export const HERO_SLIDES: HeroSlide[] = [
     supportingCopy:
       'From Playgroup to Junior High along Kandisi Road, children grow in faith, integrity, and care for others.',
     ctaLabel: 'Read our values',
-    ctaHref: '/about#values',
+    ctaHref: '/values',
     media: HERO_MEDIA.christianValues,
   },
   {
     id: 'serene-environment',
     number: '2',
     valueName: 'Serene Environment',
-    headline: 'A calm, welcoming campus where every child is known.',
+    headline: 'A calm, welcoming school where every child is known.',
     supportingCopy:
       'Tucked away along Kandisi Road in Ongata Rongai, our gated courtyard gives learners space to focus and belong.',
     ctaLabel: 'Book a school visit',
@@ -102,7 +102,7 @@ export const CORE_VALUES = [
   {
     title: 'Serene Environment',
     summary:
-      'Our peaceful Kandisi Road campus offers clean classrooms, a shaded courtyard, and attentive supervision from drop-off to pick-up.',
+      'Our peaceful Kandisi Road school grounds offer clean classrooms, a shaded courtyard, and attentive supervision from drop-off to pick-up.',
   },
   {
     title: 'Good Instruction',
@@ -140,7 +140,7 @@ export const HOME_PATHWAYS: PathwayLink[] = [
     id: 'student-life',
     title: 'Student Life',
     description: 'Cultural days, leadership roles, and friendships across every age group.',
-    actionLabel: 'See campus life',
+    actionLabel: 'See school life',
     href: '/student-life',
   },
   {
@@ -261,20 +261,37 @@ export const UPCOMING_EVENTS: SchoolEvent[] = [];
 export interface NewsItem {
   id: string;
   date: string;
-  category: 'Admissions' | 'Academics' | 'Campus Life';
+  category: 'Admissions' | 'Academics' | 'School Life' | 'Sports';
   title: string;
   summary: string;
+  detail: string;
+  image?: MediaAsset;
   needsConfirmation?: boolean;
 }
 
 export const NEWS_ITEMS: NewsItem[] = [
+  {
+    id: 'sports-co-curricular',
+    date: 'Term Highlight [CONFIRM]',
+    category: 'Sports',
+    title: 'Building teamwork through sports, swimming, and outdoor play',
+    summary:
+      'Physical development sits at the heart of our school mission—giving every child from Playgroup to Grade 9 structured time on the field and in supervised swimming.',
+    detail:
+      'From weekly physical education lessons to inter-house games and swimming sessions, learners practise discipline, fair play, and healthy habits alongside classroom study. [CONFIRM]',
+    image: HERO_MEDIA.community,
+    needsConfirmation: true,
+  },
   {
     id: 'admissions-open',
     date: 'Ongoing — 2026 / 2027 Term Intake [CONFIRM]',
     category: 'Admissions',
     title: 'Admissions open for Playgroup, Primary, and Junior High',
     summary:
-      'Families living in Ongata Rongai, Kiserian, and surrounding areas are welcome to tour the Kandisi Road campus and meet our teachers before enrolling.',
+      'Families living in Ongata Rongai, Kiserian, and surrounding areas are welcome to tour our Kandisi Road school and meet our teachers before enrolling.',
+    detail:
+      'Morning tours run Monday to Friday so parents can observe classes in session, inspect our classrooms and courtyard, and speak directly with the school office about placement and transport. [CONFIRM]',
+    image: HERO_MEDIA.sereneEnvironment,
     needsConfirmation: true,
   },
   {
@@ -284,15 +301,21 @@ export const NEWS_ITEMS: NewsItem[] = [
     title: 'Practical science and computer studies in Junior High',
     summary:
       'Grades 7 to 9 learners continue hands-on CBC project work in integrated science, agriculture, and digital literacy alongside core numeracy and languages.',
+    detail:
+      'Our Junior High programme focuses on clear teacher instruction, laboratory experiments, and steady character mentorship as students prepare for senior school pathways. [CONFIRM]',
+    image: HERO_MEDIA.goodInstruction,
     needsConfirmation: true,
   },
   {
     id: 'cultural-celebration',
-    date: 'Campus Highlight [CONFIRM]',
-    category: 'Campus Life',
+    date: 'School Highlight [CONFIRM]',
+    category: 'School Life',
     title: 'Celebrating heritage, music, and graduation milestones',
     summary:
       'Each year, our courtyard fills with proud families for Pre-School graduation in navy gowns and vibrant Kenyan cultural performances.',
+    detail:
+      'These shared school milestones bring parents, teachers, and pupils together to celebrate growth in confidence, faith, and friendship across all age groups. [CONFIRM]',
+    image: HERO_MEDIA.christianValues,
     needsConfirmation: true,
   },
 ];
@@ -333,17 +356,17 @@ export const OVERLAY_NAV_COLUMNS: OverlayNavColumn[] = [
           },
           {
             label: 'Mission & vision',
-            href: '/about#mission',
+            href: '/values#mission',
             description: 'Developing learners academically, socially, and physically.',
           },
           {
             label: 'Our three values',
-            href: '/about#values',
+            href: '/values',
             description: 'Christian Values, Serene Environment, and Good Instruction.',
           },
         ],
       },
-      { label: 'Our values', href: '/about#values' },
+      { label: 'Our values', href: '/values' },
       { label: 'Staff and leadership', href: '/about#leadership' },
       { label: 'Admissions', href: '/inquire' },
     ],
@@ -409,7 +432,7 @@ export const OVERLAY_NAV_COLUMNS: OverlayNavColumn[] = [
         isPrimary: true,
         subItems: [
           {
-            label: 'All campus activities',
+            label: 'All school activities',
             href: '/student-life#activities',
             description: 'Daily rhythm, chapel, cultural performances, and clubs.',
           },
@@ -430,7 +453,7 @@ export const OVERLAY_NAV_COLUMNS: OverlayNavColumn[] = [
     heading: 'Other',
     items: [
       { label: 'News', href: '/news' },
-      { label: 'Gallery', href: '/#welcome-marquee' },
+      { label: 'Gallery', href: '/gallery' },
       { label: 'Contact us', href: '/contact' },
       { label: 'Inquire', href: '/inquire', isPrimary: true },
     ],

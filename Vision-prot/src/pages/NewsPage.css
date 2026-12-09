@@ -1,0 +1,117 @@
+.news-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+@media (min-width: 58rem) {
+  .news-layout {
+    grid-template-columns: 1.45fr 0.75fr;
+  }
+}
+
+.news-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.news-feed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  border-top: 1px solid var(--color-rule-hairline);
+  padding-top: var(--space-6);
+}
+
+.news-article {
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-rule-hairline);
+}
+
+.news-article__media {
+  margin: 0 0 var(--space-4);
+  border-radius: var(--radius-photo);
+  overflow: hidden;
+  background-color: var(--color-mist-surface);
+  aspect-ratio: 16 / 9;
+}
+
+.news-article__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.news-article__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+}
+
+.news-article__category {
+  font-weight: 700;
+  color: var(--color-brand-blue);
+}
+
+.news-article__title {
+  font-size: var(--text-2xl);
+  margin-bottom: var(--space-3);
+}
+
+.news-article__summary {
+  color: var(--color-ink-black);
+  margin-bottom: var(--space-3);
+}
+
+.news-article__detail {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-4);
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--color-brand-blue);
+}
+
+.news-article__toggle {
+  background: transparent;
+  border: none;
+  padding: 0.35rem 0;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-brand-blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.news-article__toggle:hover {
+  color: var(--color-brand-blue-dark);
+}
+
+.news-empty {
+  background-color: var(--color-mist-surface);
+  border: 1px solid var(--color-rule-hairline);
+  padding: var(--space-6);
+  display: grid;
+  gap: var(--space-3);
+}
+
+.news-empty h2 {
+  font-size: var(--text-xl);
+}
+
+.news-empty p {
+  color: var(--color-text-muted);
+}
+
+.news-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}

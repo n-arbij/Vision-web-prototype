@@ -6,10 +6,12 @@ import { SplashLoader } from './components/SplashLoader';
 import { AboutPage } from './pages/AboutPage';
 import { AcademicsPage } from './pages/AcademicsPage';
 import { ContactPage } from './pages/ContactPage';
+import { GalleryPage } from './pages/GalleryPage';
 import { HomePage } from './pages/HomePage';
 import { InquiryPage } from './pages/InquiryPage';
 import { NewsPage } from './pages/NewsPage';
 import { StudentLifePage } from './pages/StudentLifePage';
+import { ValuesPage } from './pages/ValuesPage';
 import { RouterProvider } from './router/RouterContext';
 import { useRouter } from './router/useRouter';
 
@@ -21,12 +23,17 @@ function PageView() {
       return <HomePage />;
     case '/about':
       return <AboutPage />;
+    case '/values':
+    case '/mission':
+      return <ValuesPage />;
     case '/academics':
       return <AcademicsPage />;
     case '/student-life':
       return <StudentLifePage />;
     case '/news':
       return <NewsPage />;
+    case '/gallery':
+      return <GalleryPage />;
     case '/contact':
       return <ContactPage />;
     case '/inquire':

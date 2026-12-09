@@ -35,9 +35,15 @@ export function SiteHeader() {
           </AppLink>
 
           <div className="site-header__actions">
-            <AppLink to="/inquire" className="btn btn--primary site-header__enquire">
-              Enquire
-            </AppLink>
+            <nav className="site-header__nav" aria-label="Header quick navigation">
+              <AppLink
+                to="/inquire"
+                className={`site-header__nav-link ${pathname === '/inquire' ? 'is-active' : ''}`}
+                aria-current={pathname === '/inquire' ? 'page' : undefined}
+              >
+                Enquire
+              </AppLink>
+            </nav>
 
             <button
               ref={menuTriggerRef}

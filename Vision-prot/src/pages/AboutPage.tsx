@@ -7,7 +7,7 @@ import { usePageMeta } from '../router/useRouter';
 export function AboutPage() {
   usePageMeta(
     'About Us | Visioners School Kandisi',
-    'Learn about Visioners School Kandisi along Kandisi Road, Ongata Rongai: our Christian values, mission, leadership, and serene campus.',
+    'Learn about Visioners School Kandisi along Kandisi Road, Ongata Rongai: our Christian values, mission, leadership, and serene school grounds.',
   );
 
   return (
@@ -35,9 +35,14 @@ export function AboutPage() {
               From the first morning in Playgroup to the final projects of Grade 9, we keep class
               relationships personal so no child slips through unnoticed.
             </p>
-            <AppLink to="/inquire?visit=1" className="btn btn--primary">
-              Book a school visit
-            </AppLink>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-3)' }}>
+              <AppLink to="/inquire?visit=1" className="btn btn--primary">
+                Book a school visit
+              </AppLink>
+              <AppLink to="/values" className="btn btn--outline-dark">
+                Read mission &amp; values in full
+              </AppLink>
+            </div>
           </div>
 
           <figure style={{ margin: 0 }}>
@@ -104,7 +109,7 @@ export function AboutPage() {
                 <p className="stage-row__meta">School Secretary</p>
               </div>
               <p style={{ color: 'var(--color-text-muted)' }}>
-                First point of contact for parent enquiries, campus visit bookings, and admissions
+                First point of contact for parent enquiries, school visit bookings, and admissions
                 paperwork along Kandisi Road. <span className="confirm-tag">[CONFIRM]</span>
               </p>
             </div>
